@@ -16,7 +16,7 @@
 
 2) Use Visual Studio's Package Manager to download and add reference to CacheCow.Client NuGet package.
 
-`PM> Install-package CacheCow.Server`
+`PM> Install-package CacheCow.Client`
 
 3) Add CachingHandler as a message handler:
 
