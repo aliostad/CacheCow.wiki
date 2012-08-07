@@ -2,11 +2,22 @@ CacheCow is a library for implementing HTTP caching on both client and server in
 
 This library is setup to work with minimal setup and is flexible to allow for custom or complex resource organisation.
 
+
+***
+
 [Getting started](https://github.com/aliostad/CacheCow/wiki/Getting-started)
+
+***
+
+### CacheCow.Client features
+
+* Caching GET responses according to their caching headers
+* Verifying cached items for their staleness
+* Validating cached items if must-revalidate parameter of Cache-Control header is set to true. It will use ETag or Expires whichever exists
+* Making conditional PUT for resources that are cached based on their ETag or expires header, whichever exists
 
 ### Blog posts
 
 [Introducing CacheCow: An HTTP caching framework for server and client](http://byterot.blogspot.co.uk/2012/07/introducing-cachecow-http-caching.html)
 
 [CacheCow.Client, using the benefits of HTTP Caching on the client](http://byterot.blogspot.co.uk/2012/08/cachecow-client-http-aspnet-webapi.html)
-
