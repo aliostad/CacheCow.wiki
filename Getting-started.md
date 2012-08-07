@@ -25,3 +25,18 @@
                         InnerHandler = new HttpClientHandler()
                     }
  );`
+
+### CacheCow.Server.EntityTagStore.SqlServer
+
+1) In your ASP.NET Web API that you use CacheCow.Server, use NuGet to get the package
+
+`PM> Install-Package CacheCow.Server.EntityTagStore.SqlServer`
+
+2) Browse to  <project root>\packages\CacheCow.Server.EntityTagStore.SqlServer.0.1.0\scripts and use script.sql and run it against your database
+
+3) Pass an instance of SqlServerEntityTagStore when adding CachingHandler to message handlers:
+
+`GlobalConfiguration.Configuration.MessageHandlers.Add(
+ new CachingHandler(new SqlServerEntityTagStore()));`
+
+4) In your web.config define a connection string with name "EntityTagStore" and set up parameters
