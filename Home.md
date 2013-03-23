@@ -28,3 +28,5 @@ This library is setup to work with minimal setup and is flexible to allow for cu
 [Introducing CacheCow: An HTTP caching framework for server and client](http://byterot.blogspot.co.uk/2012/07/introducing-cachecow-http-caching.html)
 
 [CacheCow.Client, using the benefits of HTTP Caching on the client](http://byterot.blogspot.co.uk/2012/08/cachecow-client-http-aspnet-webapi.html)
+
+[Take your Web API service consumption up to 11 with CacheCow.Client](http://byterot.blogspot.com/2012/09/asp-net-web-api-consumption-cachecow-client.html)
