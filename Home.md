@@ -13,7 +13,7 @@ This library is setup to work with minimal setup and is flexible to allow for cu
 
 * Managing ETag, Last Modified, Expires and other cache related headers
 * Implementing returning Not-Modified 304 and precondition failed 412 responses for conditional calls
-* Invalidating cache in case of PUT, POST and DELETE
+* Invalidating cache in case of PUT, POST, PATCH and DELETE
 * Flexible resource organisation. Rules can be defined so invalidation of a resource can invalidate linked resources 
 
 ### CacheCow.Client features
