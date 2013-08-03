@@ -6,6 +6,7 @@ This library is setup to work with minimal setup and is flexible to allow for cu
 ***
 
 [Getting started](https://github.com/aliostad/CacheCow/wiki/Getting-started)
+[FAQ](https://github.com/aliostad/CacheCow/wiki/FAQ)
 
 ***
 
