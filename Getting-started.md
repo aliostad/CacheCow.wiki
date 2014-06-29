@@ -8,7 +8,7 @@
 
 3) Add CachingHandler as a message handler:
 
-`GlobalConfiguration.Configuration.MessageHandlers.Add(new CachingHandler());`
+`GlobalConfiguration.Configuration.MessageHandlers.Add(new CachingHandler(GlobalConfiguration.Configuration));`
 
 ### CacheCow.Client
 
