@@ -1,5 +1,5 @@
-### CacheCow.Server
-
+## CacheCow.Server 
+( can be used independently from the client)  
 1) Create an ASP.NET Web API project
 
 2) Use Visual Studio's Package Manager to download and add reference to CacheCow.Server NuGet package.
@@ -10,8 +10,8 @@
 
 `GlobalConfiguration.Configuration.MessageHandlers.Add(new CachingHandler(GlobalConfiguration.Configuration));`
 
-### CacheCow.Client
-
+## CacheCow.Client
+( can be used independently from the server)  
 1) Create a WPF, windows forms or Console project
 
 2) Use Visual Studio's Package Manager to download and add reference to CacheCow.Client NuGet package.
@@ -25,6 +25,8 @@
                         InnerHandler = new HttpClientHandler()
                     }
  );`
+## Cache Store
+CacheCow on the server requires a database (technically cache store) for storing cache metadata. CacheCow comes with an in-memory database that can be used if you do not specify one. This is good enough for development, testing and small single server scenarios but it is not scalable. For production use you can specify different databases
 
 ### CacheCow.Server.EntityTagStore.SqlServer
 
