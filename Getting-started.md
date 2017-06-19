@@ -40,13 +40,12 @@ CacheCow on the server requires a database (technically cache store) for storing
 
 4) Pass an instance of SqlServerEntityTagStore when adding CachingHandler to message handlers:
 
-
-    var connectionString = ConfigurationManager
-    							.ConnectionStrings["ConnectionName"].ConnectionString;
-    
-    var eTagStore = new SqlServerEntityTagStore(connectionString);
-    var cacheHandler = new CachingHandler(eTagStore);
-	config.MessageHandlers.Add(cacheHandler);
+``` csharp
+var connectionString = ConfigurationManager.ConnectionStrings["ConnectionName"].ConnectionString;    
+var eTagStore = new SqlServerEntityTagStore(connectionString);
+var cacheHandler = new CachingHandler(eTagStore);
+config.MessageHandlers.Add(cacheHandler);
+```
 ### CacheCow.Server.EntityTagStore.Memcached
 
 1) Download **Memcached v1.4** from here [https://mega.co.nz/#!4JlAHY7K!H0f2h0iXQWdIBzEC_e2FJWVAXlAAdDhcXAGxONdjiCo](https://mega.co.nz/#!4JlAHY7K!H0f2h0iXQWdIBzEC_e2FJWVAXlAAdDhcXAGxONdjiCo "Memcached Server v1.4")
@@ -69,7 +68,7 @@ CacheCow on the server requires a database (technically cache store) for storing
 `PM> Install-Package CacheCow.Server.EntityTagStore.Memcached`
 
 5) Modify your web.config by adding a new *sectionGroup*
-
+``` XML
     <configuration>
       <configSections>
     <sectionGroup name="enyim.com">
@@ -78,9 +77,9 @@ CacheCow on the server requires a database (technically cache store) for storing
     </sectionGroup>
       </configSections>
     </configuration>
-
+```
 Now add the following just before the end of the web.config
-
+``` xml
     <enyim.com>
     <memcached protocol="Binary">
       <servers>
@@ -88,13 +87,16 @@ Now add the following just before the end of the web.config
       </servers>
     </memcached>
     </enyim.com>
+```
 
 6) The last part is to modify your **WebApiConfig.cs**.
 
+``` csharp
     var eTagStore = new MemcachedEntityTagStore(ConfigurationManager
 						.GetSection("enyim.com/memcached") as MemcachedClientSection);
     var cacheHandler = new CachingHandler(eTagStore);    
     config.MessageHandlers.Add(cacheHandler);
+```
 
 To test it do a request on some endpoint of your API and look at the headers.
 
