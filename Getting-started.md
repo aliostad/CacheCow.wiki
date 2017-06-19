@@ -20,7 +20,7 @@
 
 3) Add CachingHandler as a message handler:
 
-`var client = new HttpClient(new CachingHandler()
+`var client = new HttpClient(new CachingHandler(config)
                     {
                         InnerHandler = new HttpClientHandler()
                     }
@@ -43,7 +43,7 @@ CacheCow on the server requires a database (technically cache store) for storing
 ``` csharp
 var connectionString = ConfigurationManager.ConnectionStrings["ConnectionName"].ConnectionString;    
 var eTagStore = new SqlServerEntityTagStore(connectionString);
-var cacheHandler = new CachingHandler(eTagStore);
+var cacheHandler = new CachingHandler(config, eTagStore);
 config.MessageHandlers.Add(cacheHandler);
 ```
 ### CacheCow.Server.EntityTagStore.Memcached
@@ -94,7 +94,7 @@ Now add the following just before the end of the web.config
 ``` csharp
     var eTagStore = new MemcachedEntityTagStore(ConfigurationManager
 						.GetSection("enyim.com/memcached") as MemcachedClientSection);
-    var cacheHandler = new CachingHandler(eTagStore);    
+    var cacheHandler = new CachingHandler(config, eTagStore);    
     config.MessageHandlers.Add(cacheHandler);
 ```
 
